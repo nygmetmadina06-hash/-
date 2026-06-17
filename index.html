@@ -1,0 +1,1004 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Жай бөлшектерді қосу / Сложение обыкновенных дробей</title>
+    <style>
+        /* ==========================================================================
+           1. ОБЩИЕ ПЕРЕМЕННЫЕ И СТИЛИ (Академическая тема №5)
+           ========================================================================== */
+        :root {
+            --primary-color: #1e293b;       /* Темно-синий/грифельный (Шапка, акценты) */
+            --primary-light: #334155;      /* Облегченный грифельный */
+            --bg-color: #f8fafc;           /* Светло-серый фон (Paper-style) */
+            --card-bg: #ffffff;            /* Чистый белый для карточек */
+            --accent-color: #0ea5e9;       /* Яркий бирюзовый/небесно-голубой */
+            --accent-hover: #0284c7;       /* Фокусные состояния */
+            --success-color: #22c55e;      /* Мягкий зеленый (Успех) */
+            --error-color: #ef4444;        /* Мягкий красный (Ошибка) */
+            --text-color: #0f172a;         /* Основной текст */
+            --text-muted: #64748b;         /* Второстепенный текст */
+            --border-color: #e2e8f0;       /* Тонкие разделители */
+            --radius: 12px;
+            --shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05), 0 2px 4px -2px rgba(0, 0, 0, 0.05);
+            --transition: all 0.25s ease;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            line-height: 1.6;
+            padding-bottom: 40px;
+        }
+
+        .container {
+            max-width: 1050px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* ==========================================================================
+           2. СЕМАНТИЧЕСКИЕ АРХИТЕКТУРНЫЕ КОМПОНЕНТЫ
+           ========================================================================== */
+        .main-header {
+            background-color: var(--primary-color);
+            color: white;
+            padding: 50px 0;
+            text-align: center;
+            border-bottom: 5px solid var(--accent-color);
+        }
+
+        .main-header__title {
+            font-size: 2.3rem;
+            font-weight: 800;
+            margin-bottom: 10px;
+            letter-spacing: -0.5px;
+        }
+
+        .main-header__subtitle {
+            color: #94a3b8;
+            font-size: 1.1rem;
+        }
+
+        .main-nav {
+            background-color: var(--card-bg);
+            border-bottom: 1px solid var(--border-color);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: var(--shadow);
+        }
+
+        .main-nav__wrapper {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            height: 60px;
+        }
+
+        .main-nav__menu {
+            display: flex;
+            list-style: none;
+            gap: 20px;
+            overflow-x: auto;
+        }
+
+        .main-nav__link {
+            color: var(--text-muted);
+            text-decoration: none;
+            font-weight: 500;
+            font-size: 0.95rem;
+            transition: var(--transition);
+            white-space: nowrap;
+        }
+
+        .main-nav__link:hover {
+            color: var(--accent-color);
+        }
+
+        /* Языковой переключатель (БЭМ) */
+        .lang-toggle {
+            display: flex;
+            background-color: var(--bg-color);
+            padding: 4px;
+            border-radius: 8px;
+            border: 1px solid var(--border-color);
+            gap: 4px;
+        }
+
+        .lang-toggle__btn {
+            background: none;
+            border: none;
+            padding: 6px 14px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            border-radius: 6px;
+            cursor: pointer;
+            transition: var(--transition);
+            color: var(--text-muted);
+        }
+
+        .lang-toggle__btn--active {
+            background-color: var(--accent-color);
+            color: white;
+        }
+
+        /* Секции контента */
+        .guide-section {
+            background: var(--card-bg);
+            border-radius: var(--radius);
+            padding: 35px;
+            margin-top: 30px;
+            box-shadow: var(--shadow);
+            border: 1px solid var(--border-color);
+        }
+
+        .guide-section__title {
+            font-size: 1.6rem;
+            color: var(--primary-color);
+            margin-bottom: 20px;
+            border-left: 5px solid var(--accent-color);
+            padding-left: 15px;
+            line-height: 1.2;
+        }
+
+        /* Визуальные теги */
+        .tag {
+            display: inline-block;
+            background-color: #e0f2fe;
+            color: #0369a1;
+            padding: 2px 10px;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            margin: 2px 4px;
+        }
+
+        /* Сетка для теории (Grid) */
+        .theory-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 25px;
+            margin-top: 20px;
+        }
+
+        .theory-card {
+            background-color: var(--bg-color);
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius);
+            padding: 25px;
+            transition: var(--transition);
+        }
+
+        .theory-card:hover {
+            border-color: var(--accent-color);
+        }
+
+        .theory-card__title {
+            color: var(--primary-light);
+            font-size: 1.2rem;
+            margin-bottom: 12px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        /* Блок формул MathML */
+        .formula-container {
+            background: white;
+            padding: 15px;
+            border-radius: 8px;
+            text-align: center;
+            margin: 15px 0;
+            border: 1px dashed var(--border-color);
+            overflow-x: auto;
+        }
+
+        math {
+            font-size: 1.3rem;
+        }
+
+        /* ==========================================================================
+           3. ЛАБОРАТОРИЯ (ИНТЕРАКТИВНЫЙ МОДУЛЬ С SVG)
+           ========================================================================== */
+        .lab-layout {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px;
+            align-items: center;
+        }
+
+        @media (max-width: 768px) {
+            .lab-layout {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .lab-inputs {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        .range-wrapper {
+            background-color: var(--bg-color);
+            padding: 20px;
+            border-radius: var(--radius);
+            border: 1px solid var(--border-color);
+        }
+
+        .range-wrapper__header {
+            display: flex;
+            justify-content: space-between;
+            font-weight: 600;
+            margin-bottom: 10px;
+        }
+
+        .range-wrapper__value {
+            color: var(--accent-color);
+            font-size: 1.2rem;
+        }
+
+        .range-wrapper__slider {
+            width: 100%;
+            height: 6px;
+            background: #cbd5e1;
+            border-radius: 3px;
+            outline: none;
+            accent-color: var(--accent-color);
+            cursor: pointer;
+        }
+
+        .lab-display {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            background: #fafafa;
+            padding: 30px;
+            border-radius: var(--radius);
+            border: 2px solid var(--border-color);
+        }
+
+        .lab-svg {
+            width: 240px;
+            height: 240px;
+            transform: rotate(-90deg); /* Начинаем отрисовку секторов сверху */
+        }
+
+        .lab-result-text {
+            margin-top: 20px;
+            font-size: 1.4rem;
+            font-weight: 700;
+            color: var(--primary-color);
+            background: white;
+            padding: 10px 20px;
+            border-radius: 8px;
+            box-shadow: var(--shadow);
+        }
+
+        /* ==========================================================================
+           4. РАЗБОР ПРИМЕРОВ, ЛАЙФХАКОВ И ИТОГОВ
+           ========================================================================== */
+        .example-block {
+            border: 2px solid #bae6fd;
+            background-color: #f0f9ff;
+            border-radius: var(--radius);
+            padding: 25px;
+            margin-bottom: 20px;
+        }
+
+        .example-block__meta {
+            font-weight: 700;
+            color: #0369a1;
+            text-transform: uppercase;
+            font-size: 0.85rem;
+            margin-bottom: 5px;
+            letter-spacing: 0.5px;
+        }
+
+        .example-block__title {
+            font-size: 1.2rem;
+            font-weight: 700;
+            color: var(--primary-color);
+            margin-bottom: 12px;
+        }
+
+        ins {
+            background-color: #fef08a;
+            text-decoration: none;
+            padding: 2px 6px;
+            border-radius: 4px;
+            font-weight: 600;
+        }
+
+        /* Текстовое примечание (В сторону) */
+        .trap-aside {
+            background-color: #fff7ed;
+            border-left: 5px solid #f97316;
+            padding: 25px;
+            border-radius: 4px var(--radius) var(--radius) 4px;
+            margin: 30px 0;
+        }
+
+        .trap-aside__title {
+            font-size: 1.15rem;
+            font-weight: 700;
+            color: #c2410c;
+            margin-bottom: 8px;
+        }
+
+        .summary-box {
+            background-color: #f0fdf4;
+            border: 1px solid #bbf7d0;
+            padding: 25px;
+            border-radius: var(--radius);
+        }
+
+        .summary-box__list {
+            list-style-type: square;
+            padding-left: 20px;
+            margin-top: 10px;
+        }
+
+        .summary-box__list li {
+            margin-bottom: 8px;
+        }
+
+        /* ==========================================================================
+           5. ГЕЙМИФИЦИРОВАННЫЙ ТРЕНАЖЕР (МЕХАНИКА QUIZ)
+           ========================================================================== */
+        .quiz-container {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        .quiz-card {
+            background-color: var(--bg-color);
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius);
+            padding: 20px;
+            transition: var(--transition);
+        }
+
+        .quiz-card__header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 12px;
+        }
+
+        .quiz-card__badge {
+            background-color: var(--primary-light);
+            color: white;
+            font-size: 0.75rem;
+            padding: 3px 10px;
+            border-radius: 10px;
+            font-weight: 600;
+        }
+
+        .quiz-card__question {
+            font-size: 1.1rem;
+            font-weight: 600;
+            color: var(--text-color);
+            margin-bottom: 15px;
+        }
+
+        .quiz-card__action {
+            display: flex;
+            gap: 12px;
+            max-width: 450px;
+            align-items: center;
+        }
+
+        .quiz-card__input {
+            flex: 1;
+            padding: 10px 14px;
+            border: 2px solid var(--border-color);
+            border-radius: 8px;
+            font-size: 1rem;
+            outline: none;
+            transition: var(--transition);
+        }
+
+        .quiz-card__input:focus {
+            border-color: var(--accent-color);
+        }
+
+        .quiz-card__btn {
+            background-color: var(--primary-color);
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 8px;
+            font-size: 0.95rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .quiz-card__btn:hover {
+            background-color: var(--primary-light);
+        }
+
+        .quiz-card__feedback {
+            margin-top: 12px;
+            font-weight: 600;
+            font-size: 0.95rem;
+            display: none;
+            padding: 8px 12px;
+            border-radius: 6px;
+        }
+
+        .quiz-card__feedback--success {
+            display: block;
+            background-color: #dcfce7;
+            color: #15803d;
+        }
+
+        .quiz-card__feedback--error {
+            display: block;
+            background-color: #fee2e2;
+            color: #b91c1c;
+        }
+
+        /* Кнопка экспорта/распечатки */
+        .print-area {
+            text-align: center;
+            margin: 40px 0;
+        }
+
+        .print-btn {
+            background-color: var(--accent-color);
+            color: white;
+            border: none;
+            padding: 15px 35px;
+            font-size: 1.1rem;
+            font-weight: 700;
+            border-radius: var(--radius);
+            cursor: pointer;
+            box-shadow: 0 10px 15px -3px rgba(14, 165, 233, 0.3);
+            transition: var(--transition);
+        }
+
+        .print-btn:hover {
+            background-color: var(--accent-hover);
+            transform: translateY(-2px);
+        }
+
+        /* Подвал */
+        .main-footer {
+            background-color: var(--primary-color);
+            color: #94a3b8;
+            padding: 30px 0;
+            text-align: center;
+            font-size: 0.9rem;
+            border-top: 1px solid var(--primary-light);
+        }
+
+        /* ==========================================================================
+           6. АДАПТИВНАЯ ПЕЧАТЬ (CSS Media Print)
+           ========================================================================== */
+        @media print {
+            body {
+                background: white;
+                color: black;
+                font-size: 12pt;
+                padding-bottom: 0;
+            }
+            
+            .main-nav, .lang-toggle, .print-area, .quiz-card__action, .quiz-card__feedback, .lab-inputs {
+                display: none !important; /* Прячем интерактивные контроллеры */
+            }
+
+            .guide-section {
+                box-shadow: none !important;
+                border: 1px solid #000 !important;
+                page-break-inside: avoid;
+                margin-top: 20px;
+                padding: 20px;
+            }
+
+            .main-header {
+                background: none !important;
+                color: black !important;
+                border-bottom: 2px solid #000 !important;
+                padding: 20px 0;
+            }
+
+            .main-header__subtitle {
+                color: black !important;
+            }
+
+            .guide-section__title {
+                color: black !important;
+                border-left: 3px solid #000 !important;
+            }
+
+            .lab-layout {
+                display: block !important;
+            }
+
+            .lab-display {
+                background: none !important;
+                border: 1px solid #000 !important;
+                page-break-inside: avoid;
+            }
+
+            .formula-container, .example-block, .trap-aside, .summary-box {
+                background: none !important;
+                border: 1px solid #000 !important;
+                color: black !important;
+            }
+
+            ins {
+                background: none !important;
+                text-decoration: underline !important;
+                font-weight: bold;
+            }
+
+            .quiz-card {
+                border: 1px solid #000 !important;
+                page-break-inside: avoid;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <header class="main-header">
+        <div class="container">
+            <h1 class="main-header__title" id="main-title">Сложение обыкновенных дробей</h1>
+            <p class="main-header__subtitle" id="main-subtitle">Интерактивный цифровой гайд-тренажер • 5 класс</p>
+        </div>
+    </header>
+
+    <nav class="main-nav">
+        <div class="container main-nav__wrapper">
+            <ul class="main-nav__menu">
+                <li><a href="#intro" class="main-nav__link" id="nav-intro">Жизненный контекст</a></li>
+                <li><a href="#theory" class="main-nav__link" id="nav-theory">Интерактивная теория</a></li>
+                <li><a href="#lab" class="main-nav__link" id="nav-lab">Лаборатория</a></li>
+                <li><a href="#examples" class="main-nav__link" id="nav-examples">Разбор кейсов</a></li>
+                <li><a href="#trainer" class="main-nav__link" id="nav-trainer">Тренажер уровня</a></li>
+            </ul>
+            <div class="lang-toggle">
+                <button class="lang-toggle__btn lang-toggle__btn--active" onclick="setLanguage('ru')" id="lang-ru">🇷🇺 Русский</button>
+                <button class="lang-toggle__btn" onclick="setLanguage('kz')" id="lang-kz">🇰🇿 Қазақша</button>
+            </div>
+        </div>
+    </nav>
+
+    <main class="container">
+
+        <section class="guide-section" id="intro">
+            <h2 class="guide-section__title" id="title-intro">Где мы встречаем дроби каждый день?</h2>
+            <p id="desc-intro-1">Представь, что вы с друзьями заказали большую пиццу и разделили ее на 8 равных кусочков. Ты взял себе один кусочек, а твой лучший друг — два кусочка. Как математически точно записать, какую общую долю пиццы вы забрали из коробки? Для этого и существуют <span class="tag">обыкновенные дроби</span>!</p>
+            <p style="margin-top: 15px;" id="desc-intro-2">Умение мгновенно складывать доли критически необходимо в реальных задачах: при расчете <span class="tag">ингредиентов кулинарных рецептов</span>, планировании <span class="tag">бюджета и карманных денег</span>, замере <span class="tag">точного времени работы</span> и проектировании элементов в дизайне.</p>
+        </section>
+
+        <section class="guide-section" id="theory">
+            <h2 class="guide-section__title" id="title-theory">Понятийный аппарат и правила вычислений</h2>
+            <p id="desc-theory-lead">Любая обыкновенная дробь состоит из двух базовых элементов: <b>числителя</b> (показывает, сколько долей взяли) и <b>знаменателя</b> (показывает, на сколько всего равных частей разделено целое).</p>
+            
+            <div class="theory-grid">
+                <article class="theory-card">
+                    <h3 class="theory-card__title" id="th-title-1">🛡️ Случай 1: Знаменатели одинаковые</h3>
+                    <p id="th-text-1">Самый простой сценарий. Если доли одинакового размера, мы просто объединяем их количество (складываем числители), а глобальный знаменатель оставляем без изменений.</p>
+                    <div class="formula-container">
+                        <math xmlns="http://www.w3.org/1998/Math/MathML" display="block">
+                            <mfrac><mi>a</mi><mi>c</mi></mfrac>
+                            <mo>+</mo>
+                            <mfrac><mi>b</mi><mi>c</mi></mfrac>
+                            <mo>=</mo>
+                            <mfrac>
+                                <mrow><mi>a</mi><mo>+</mo><mi>b</mi></mrow>
+                                <mi>c</mi>
+                            </mfrac>
+                        </math>
+                    </div>
+                </article>
+
+                <article class="theory-card">
+                    <h3 class="theory-card__title" id="th-title-2">⚡ Случай 2: Знаменатели разные</h3>
+                    <p id="th-text-2">Разные знаменатели означают, что куски пирога нарезаны по-разному. Чтобы сложить их, сначала нужно привести их к <b>общему знаменателю</b> через умножение на дополнительные множители.</p>
+                    <div class="formula-container">
+                        <math xmlns="http://www.w3.org/1998/Math/MathML" display="block">
+                            <mfrac><mi>a</mi><mi>b</mi></mfrac>
+                            <mo>+</mo>
+                            <mfrac><mi>c</mi><mi>d</mi></mfrac>
+                            <mo>=</mo>
+                            <mfrac>
+                                <mrow><mi>a</mi><mo>·</mo><mi>d</mi></mrow>
+                                <mrow><mi>b</mi><mo>·</mo><mi>d</mi></mrow>
+                            </mfrac>
+                            <mo>+</mo>
+                            <mfrac>
+                                <mrow><mi>c</mi><mo>·</mo><mi>b</mi></mrow>
+                                <mrow><mi>d</mi><mo>·</mo><mi>b</mi></mrow>
+                            </mfrac>
+                        </math>
+                    </div>
+                </article>
+            </div>
+        </section>
+
+        <section class="guide-section" id="lab">
+            <h2 class="guide-section__title" id="title-lab">Лаборатория визуализации: Живой круг дробей</h2>
+            <p style="margin-bottom: 25px;" id="desc-lab">Меняйте значения числителей двух дробей с помощью ползунков. Встроенная графическая модель мгновенно перерисует сектора круга, наглядно демонстрируя процесс слияния долей!</p>
+            
+            <div class="lab-layout">
+                <div class="lab-inputs">
+                    <div class="range-wrapper">
+                        <div class="range-wrapper__header">
+                            <span id="label-f1">Слагаемое дробь №1</span>
+                            <span class="range-wrapper__value" id="val-f1">2/8</span>
+                        </div>
+                        <input type="range" class="range-wrapper__slider" id="slider-1" min="0" max="8" value="2" oninput="renderLabVisuals()">
+                    </div>
+                    
+                    <div class="range-wrapper">
+                        <div class="range-wrapper__header">
+                            <span id="label-f2">Слагаемое дробь №2</span>
+                            <span class="range-wrapper__value" id="val-f2">3/8</span>
+                        </div>
+                        <input type="range" class="range-wrapper__slider" id="slider-2" min="0" max="8" value="3" oninput="renderLabVisuals()">
+                    </div>
+                </div>
+
+                <div class="lab-display">
+                    <svg class="lab-svg" id="dynamic-circle" viewBox="0 0 200 200">
+                        <circle cx="100" cy="100" r="90" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="2"/>
+                        <g id="svg-sectors-group"></g>
+                        <circle cx="100" cy="100" r="35" fill="#ffffff" stroke="#cbd5e1" stroke-width="1"/>
+                    </svg>
+                    <div class="lab-result-text" id="lab-math-output">2/8 + 3/8 = 5/8</div>
+                </div>
+            </div>
+        </section>
+
+        <section class="guide-section" id="examples">
+            <h2 class="guide-section__title" id="title-examples">Подробный синтаксический разбор кейсов</h2>
+            
+            <div class="example-block">
+                <div class="example-block__meta" id="ex-meta-1">Кейс №1 • Базовый уровень</div>
+                <div class="example-block__title" id="ex-title-1">Сложение долей с одинаковым основанием</div>
+                <p id="ex-desc-1">Пример: Вычислите значение выражения <math xmlns="http://www.w3.org/1998/Math/MathML"><mfrac><mn>3</mn><mn>10</mn></mfrac><mo>+</mo><mfrac><mn>4</mn><mn>10</mn></mfrac></math>.</p>
+                <p style="margin-top: 10px;" id="ex-sol-1"><b>Пошаговое решение:</b> Так как знаменатели полностью совпадают (10), то складывать нижние числа нельзя. Производим операцию только над числителями: <ins>3 + 4 = 7</ins>. Знаменатель переносим в исходном виде. Итог: <b>7/10</b>.</p>
+            </div>
+
+            <div class="example-block">
+                <div class="example-block__meta" id="ex-meta-2">Кейс №2 • Повышенный уровень</div>
+                <div class="example-block__title" id="ex-title-2">Сложение долей с разными основаниями</div>
+                <p id="ex-desc-2">Пример: Найти сумму выражений <math xmlns="http://www.w3.org/1998/Math/MathML"><mfrac><mn>1</mn><mn>3</mn></mfrac><mo>+</mo><mfrac><mn>2</mn><mn>9</mn></mfrac></math>.</p>
+                <p style="margin-top: 10px;" id="ex-sol-2"><b>Пошаговое решение:</b> Знаменатели разные (3 и 9). Находим наименьший общий знаменатель — это <ins>9</ins>. Первую дробь домножаем на дополнительный множитель 3, получаем новую форму <math xmlns="http://www.w3.org/1998/Math/MathML"><mfrac><mn>3</mn><mn>9</mn></mfrac></math>. Теперь складываем: <math xmlns="http://www.w3.org/1998/Math/MathML"><mfrac><mn>3</mn><mn>9</mn></mfrac><mo>+</mo><mfrac><mn>2</mn><mn>9</mn></mfrac><mo>=</mo><mfrac><mrow><mn>3</mn><mo>+</mo><mn>2</mn></mrow><mn>9</mn></mfrac></math>. Результат: <b>5/9</b>.</p>
+            </div>
+
+            <aside class="trap-aside">
+                <div class="trap-aside__title" id="trap-title">🛑 Главная ловушка пятиклассника! Ошибка «Всезнайки»</div>
+                <p id="trap-text">Самая частая ошибка в мире — сложить и верхние, и нижние числа одновременно. Например, написать, что <math xmlns="http://www.w3.org/1998/Math/MathML"><mfrac><mn>1</mn><mn>2</mn></mfrac><mo>+</mo><mfrac><mn>1</mn><mn>2</mn></mfrac><mo>=</mo><mfrac><mn>2</mn><mn>4</mn></mfrac></math>. Но ведь две половинки яблока — это одно ЦЕЛОЕ яблоко (<math xmlns="http://www.w3.org/1998/Math/MathML"><mfrac><mn>2</mn><mn>2</mn></mfrac><mo>=</mo><mn>1</mn></math>), а не его четвертинки! <b>Запомни: знаменатели никогда не складываются!</b></p>
+            </aside>
+
+            <div class="summary-box">
+                <h3 id="sum-title">📌 Чек-лист темы (Резюме):</h3>
+                <ul class="summary-box__list" id="sum-list">
+                    <li>Знаменатель — это размер долей, числитель — их количество.</li>
+                    <li>Складывать можно только тогда, когда размеры долей (знаменатели) одинаковые.</li>
+                    <li>Если бөлшектердің бөлімдері әртүрлі (знаменатели разные) — используй умножение, чтобы выровнять их.</li>
+                    <li>Всегда проверяй конечный результат: если дробь сократима, сократи её до конца.</li>
+                </ul>
+            </div>
+        </section>
+
+        <section class="guide-section" id="trainer">
+            <h2 class="guide-section__title" id="title-trainer">Интерактивный тренажер (10 фиксированных задач)</h2>
+            <p style="margin-bottom: 20px;" id="desc-trainer">Вводите ответы через косую черту без пробелов (например: <b>3/7</b>). Если в результате получается целое число, записывайте его без дроби (например: <b>1</b>). Если получается смешанное число, отделите целую часть пробелом (например: <b>1 1/3</b>).</p>
+            
+            <div class="quiz-container" id="quiz-anchor">
+                </div>
+        </section>
+
+        <div class="print-area">
+            <button class="print-btn" onclick="window.print()" id="print-btn-text">Экспортировать гайд в PDF (Для печати)</button>
+        </div>
+
+    </main>
+
+    <footer class="main-footer">
+        <div class="container">
+            <p id="footer-text">© 2026 Интерактивная математика. Электронное пособие нового поколения.</p>
+        </div>
+    </footer>
+
+    <script>
+        // Единый словарь локализации данных и интерфейса
+        const dictionary = {
+            ru: {
+                mainTitle: "Сложение обыкновенных дробей",
+                mainSubtitle: "Интерактивный цифровой гайд-тренажер • 5 класс",
+                navIntro: "Жизненный контекст",
+                navTheory: "Интерактивная теория",
+                navLab: "Лаборатория",
+                navExamples: "Разбор кейсов",
+                navTrainer: "Тренажер уровня",
+                titleIntro: "Где мы встречаем дроби каждый день?",
+                descIntro1: "Представь, что вы с друзьями заказали большую пиццу и разделили ее на 8 равных кусочков. Ты взял себе один кусочек, а твой лучший друг — два кусочка. Как математически точно записать, какую общую долю пиццы вы забрали из коробки? Для этого и существуют <span class=\"tag\">обыкновенные дроби</span>!",
+                descIntro2: "Умение мгновенно складывать доли критически необходимо в реальных задачах: при расчете <span class=\"tag\">ингредиентов кулинарных рецептов</span>, планировании <span class=\"tag\">бюджета и карманных денег</span>, замере <span class=\"tag\">точного времени работы</span> и проектировании элементов в дизайне.",
+                titleTheory: "Понятийный аппарат и правила вычислений",
+                descTheoryLead: "Любая обыкновенная дробь состоит из двух базовых элементов: <b>числителя</b> (показывает, сколько долей взяли) и <b>знаменателя</b> (показывает, на сколько всего равных частей разделено целое).",
+                thTitle1: "🛡️ Случай 1: Знаменатели одинаковые",
+                thText1: "Самый простой сценарий. Если доли одинакового размера, мы просто объединяем их количество (складываем числители), а глобальный знаменатель оставляем без изменений.",
+                thTitle2: "⚡ Случай 2: Знаменатели разные",
+                thText2: "Разные знаменатели означают, что куски пирога нарезаны по-разному. Чтобы сложить их, сначала нужно привести их к <b>общему знаменателю</b> через умножение на дополнительные множители.",
+                titleLab: "Лаборатория визуализации: Живой круг дробей",
+                descLab: "Меняйте значения числителей двух дробей с помощью ползунков. Встроенная графическая модель мгновенно перерисует сектора круга, наглядно демонстрируя процесс слияния долей!",
+                labelF1: "Слагаемое дробь №1",
+                labelF2: "Слагаемое дробь №2",
+                titleExamples: "Подробный синтаксический разбор кейсов",
+                exMeta1: "Кейс №1 • Базовый уровень",
+                exTitle1: "Сложение долей с одинаковым основанием",
+                exDesc1: "Пример: Вычислите значение выражения 3/10 + 4/10.",
+                exSol1: "<b>Пошаговое решение:</b> Так как знаменатели полностью совпадают (10), то складывать нижние числа нельзя. Производим операцию только над числителями: <ins>3 + 4 = 7</ins>. Знаменатель переносим в исходном виде. Итог: <b>7/10</b>.",
+                exMeta2: "Кейс №2 • Повышенный уровень",
+                exTitle2: "Сложение долей с разными основаниями",
+                exDesc2: "Пример: Найти сумму выражений 1/3 + 2/9.",
+                exSol2: "<b>Пошаговое решение:</b> Знаменатели разные (3 и 9). Находим наименьший общий знаменатель — это <ins>9</ins>. Первую дробь домножаем на дополнительный множитель 3, получаем новую форму 3/9. Теперь складываем: 3/9 + 2/9. Результат: <b>5/9</b>.",
+                trapTitle: "🛑 Главная ловушка пятиклассника! Ошибка «Всезнайки»",
+                trapText: "Самая частая ошибка в мире — сложить и верхние, и нижние числа одновременно. Например, написать, что 1/2 + 1/2 = 2/4. Но ведь две половинки яблока — это одно ЦЕЛОЕ яблоко (2/2 = 1), а не его четвертинки! <b>Запомни: знаменатели никогда не складываются!</b>",
+                sumTitle: "📌 Чек-лист темы (Резюме):",
+                sumList: "<li>Знаменатель — это размер долей, числитель — их количество.</li><li>Складывать можно только тогда, когда размеры долей (знаменатели) одинаковые.</li><li>Если знаменатели разные — используй умножение, чтобы выровнять их размеры.</li><li>Всегда проверяй конечный результат: если дробь сократима, сократи её до конца.</li>",
+                titleTrainer: "Интерактивный тренажер (10 фиксированных задач)",
+                descTrainer: "Вводите ответы через косую черту без пробелов (например: <b>3/7</b>). Если в результате получается целое число, записывайте его без дроби (например: <b>1</b>). Если получается смешанное число, отделите целую часть пробелом (например: <b>1 1/3</b>).",
+                printBtnText: "Экспортировать гайд в PDF (Для печати)",
+                footerText: "© 2026 Интерактивная математика. Электронное пособие нового поколения.",
+                taskBadge: "Задание",
+                checkBtn: "Проверить",
+                correctMsg: "🎯 Превосходно! Ответ абсолютно верный.",
+                wrongMsg: "❌ Ошибка в расчетах. Подумай, приведи к общему знаменателю и попробуй снова!",
+                tasks: [
+                    { q: "Вычислите: 2/7 + 3/7", a: "5/7" },
+                    { q: "Вычислите сумму: 1/9 + 4/9", a: "5/9" },
+                    { q: "Найдите значение: 5/12 + 2/12", a: "7/12" },
+                    { q: "Сложите и сократите результат: 1/8 + 3/8", a: "1/2" },
+                    { q: "Сложите дроби с разными знаменателями: 1/2 + 1/4", a: "3/4" },
+                    { q: "Вычислите: 2/5 + 3/10", a: "7/10" },
+                    { q: "Найдите сумму (будьте внимательны): 2/3 + 1/6", a: "5/6" },
+                    { q: "Алия прочитала в первый день 3/11 книги, а во второй день — 5/11 книги. Какую часть книги Алия прочитала за два дня?", a: "8/11" },
+                    { q: "Решите задачу: Кот Матроскин выпил 1/3 литра молока утром и 1/2 литра вечером. Сколько всего литра молока выпил кот?", a: "5/6" },
+                    { q: "Сложите и переведите в целое число: 4/9 + 5/9", a: "1" }
+                ]
+            },
+            kz: {
+                mainTitle: "Жай бөлшектерді қосу",
+                mainSubtitle: "Интерактивті цифрлық гайд-тренажер • 5 сынып",
+                navIntro: "Өмірлік контекст",
+                navTheory: "Интерактивті теория",
+                navLab: "Лаборатория",
+                navExamples: "Кейстерді талдау",
+                navTrainer: "Деңгейлік тренажер",
+                titleIntro: "Бөлшектер өмірде бізге не үшін керек?",
+                descIntro1: "Елестетіп көрші, сен достарыңмен үлкен пиццаға тапсырыс бердің және оны 8 тең бөлікке бөлдіңдер. Сен өзіңе бір бөлігін алдың, ал ең жақын досың — екі бөлігін. Пиццаның қандай жалпы бөлігін қораптан алғандарыңды математикалық тұрғыдан қалай дәл жазуға болады? Міне, осы үшін <span class=\"tag\">жай бөлшектер</span> қолданылады!",
+                descIntro2: "Үлестерді жылдам қоса білу шынайы өмірде өте маңызды: <span class=\"tag\">кулинарлық рецепттерде</span> ингредиенттерді есептегенде, <span class=\"tag\">бюджет пен қалта ақшасын</span> жоспарлағанда, жұмыс <span class=\"tag\">уақытын дәл есептеуде</span> және дизайндағы элементтерді модельдеуде.",
+                titleTheory: "Түсініктік аппарат және есептеу ережелері",
+                descTheoryLead: "Кез келген жай бөлшек екі негізгі элементтен тұрады: <b>алымы</b> (қанша үлес алынғанын көрсетеді) және <b>бөлімі</b> (бүтін нәрсенің барлығы неше тең бөлікке бөлінгенін көрсетеді).",
+                thTitle1: "🛡️ 1-жағдай: Бөлімдері бірдей бөлшектер",
+                thText1: "Ең қарапайым сценарий. Егер үлестердің өлшемдері бірдей болса, біз жай ғана олардың санын біріктіреміз (алымын қосамыз), ал ортақ бөлімін өзгеріссіз қалдырамыз.",
+                thTitle2: "⚡ 2-жағдай: Бөлімдері әртүрлі бөлшектер",
+                thText2: "Бөлімдерінің әртүрлі болуы бәліш бөліктерінің әртүрлі кесілгенін білдіреді. Оларды қосу үшін алдымен қосымша көбейткіштер арқылы <b>ортақ бөлімге</b> келтіру керек.",
+                titleLab: "Визуализация лабораториясы: Бөлшектердің тірі дөңгелегі",
+                descLab: "Жүгірткілердің көмегімен екі бөлшектің алымының мәндерін өзгертіңіз. Кірістірілген графикалық модель дөңгелектің секторларын лезде қайта сызып, үлестердің бірігу процесін көрсетеді!",
+                labelF1: "№1 Қосылғыш бөлшек",
+                labelF2: "№2 Қосылғыш бөлшек",
+                titleExamples: "Кейстерді егжей-тегжейлі синтаксистік талдау",
+                exMeta1: "№1 Кейс • Базалық деңгей",
+                exTitle1: "Бөлімдері бірдей бөлшектерді қосу",
+                exDesc1: "Мысал: Сонда бөлшектердің қосындысын табыңыз: 3/10 + 4/10.",
+                exSol1: "<b>Қадамдық шешім:</b> Бөлімдері толығымен сәйкес келгендіктен (10), төмендегі сандарды қосуға болмайды. Операцияны тек алымдарына жасаймыз: <ins>3 + 4 = 7</ins>. Бөлімін өзгеріссіз қалдырамыз. Нәтиже: <b>7/10</b>.",
+                exMeta2: "№2 Кейс • Жоғары деңгей",
+                exTitle2: "Бөлімдері әртүрлі бөлшектерді қосу",
+                exDesc2: "Мысал: Берілген өрнектің қосындысын табыңыз: 1/3 + 2/9.",
+                exSol2: "<b>Қадамдық шешім:</b> Бөлімдері әртүрлі (3 және 9). Ең кіші ортақ бөлімді табамыз — бұл <ins>9</ins>. Бірінші бөлшекті 3 қосымша көбейткішіне көбейтеміз, жаңа түрге ие боламыз: 3/9. Енді қосамыз: 3/9 + 2/9. Нәтиже: <b>5/9</b>.",
+                trapTitle: "🛑 Оқушының басты тұзағы! «Бәрін білемін» қателігі",
+                trapText: "Әлемдегі ең жиі кездесетін қате — үстіндегі сандарды да, астындағы сандарды да бір уақытта қосу. Мысалы, 1/2 + 1/2 = 2/4 деп жазу. Бирақ алманың екі жартысы — бұл бір БҮТІН алма (2/2 = 1) емес пе, ширектер емес! <b>Есіңде сақта: бөлімдері ешқашан қосылмайды!</b>",
+                sumTitle: "📌 Тақырыптың чек-парағы (Қорытынды):",
+                sumList: "<li>Бөлімі — үлестердің өлшемі, алымы — олардың саны.</li><li>Үлестердің өлшемдері (бөлімдері) бірдей болғанда ғана қосуға болады.</li><li>Егер бөлімдері әртүрлі болса — олардың өлшемдерін теңестіру үшін көбейтуді қолдан.</li><li>Әрқашан соңғы нәтижені тексер: егер бөлшек қысқартылатын болса, оны соңына дейін қысқарт.</li>",
+                titleTrainer: "Интерактивті тренажер (10 бекітілген тапсырма)",
+                descTrainer: "Жауаптарды бос орынсыз қиғаш сызық арқылы енгізіңіз (мысалы: <b>3/7</b>). Егер нәтиже бүтін сан болса, оны бөлшексіз жазыңыз (мысалы: <b>1</b>). Егер аралас сан шықса, бүтін бөлігін бос орынмен бөліңіз (мысалы: <b>1 1/3</b>).",
+                printBtnText: "Гайдты PDF форматында жүктеу (Басып шығару үшін)",
+                footerText: "© 2026 Интерактивті математика. Жаңа буынның электронды оқу құралы.",
+                taskBadge: "Тапсырма",
+                checkBtn: "Тексеру",
+                correctMsg: "🎯 Керемет! Жауап толығымен дұрыс.",
+                wrongMsg: "❌ Есептеуде қате кетті. Ойлан, ортақ бөлімге келтір және қайтадан байқап көр!",
+                tasks: [
+                    { q: "Есептеңіз: 2/7 + 3/7", a: "5/7" },
+                    { q: "Қосындыны табыңыз: 1/9 + 4/9", a: "5/9" },
+                    { q: "Мәнін табыңыз: 5/12 + 2/12", a: "7/12" },
+                    { q: "Қосып, нәтижені қысқартыңыз: 1/8 + 3/8", a: "1/2" },
+                    { q: "Бөлімдері әртүрлі бөлшектерді қосыңыз: 1/2 + 1/4", a: "3/4" },
+                    { q: "Есептеңіз: 2/5 + 3/10", a: "7/10" },
+                    { q: "Қосындыны табыңыз (мұқият болыңыз): 2/3 + 1/6", a: "5/6" },
+                    { q: "Әлия бірінші күні кітаптың 3/11 бөлігін, ал екінші күні — 5/11 бөлігін оқыды. Әлия екі күнде кітаптың қандай бөлігін оқыды?", a: "8/11" },
+                    { q: "Есепті шығарыңыз: Матроскин мысық таңертең 1/3 литр, ал кешке 1/2 литр сүт ішті. Мысық барлығы қанша литр сүт ішті?", a: "5/6" },
+                    { q: "Қосып, бүтін санға айналдырыңыз: 4/9 + 5/9", a: "1" }
+                ]
+            }
+        };
+
+        let activeLanguage = 'ru';
+
+        // Переключение локализации без перезагрузки
+        function setLanguage(lang) {
+            activeLanguage = lang;
+            
+            // Смена активных классов на кнопках тумблера
+            document.getElementById('lang-ru').classList.toggle('lang-toggle__btn--active', lang === 'ru');
+            document.getElementById('lang-kz').classList.toggle('lang-toggle__btn--active', lang === 'kz');
+            
+            const data = dictionary[lang];
+            
+            // Наполнение текстовых узлов интерфейса
+            document.getElementById('main-title').innerText = data.mainTitle;
+            document.getElementById('main-subtitle').innerText = data.mainSubtitle;
+            document.getElementById('nav-intro').innerText = data.navIntro;
+            document.getElementById('nav-theory').innerText = data.navTheory;
+            document.getElementById('nav-lab').innerText = data.navLab;
+            document.getElementById('nav-examples').innerText = data.navExamples;
+            document.getElementById('nav-trainer').innerText = data.navTrainer;
+            
+            document.getElementById('title-intro').innerText = data.titleIntro;
+            document.getElementById('desc-intro-1').innerHTML = data.descIntro1;
+            document.getElementById('desc-intro-2').innerHTML = data.descIntro2;
+            
+            document.getElementById('title-theory').innerText = data.titleTheory;
+            document.getElementById('desc-theory-lead').innerHTML = data.descTheoryLead;
+            document.getElementById('th-title-1').innerText = data.thTitle1;
+            document.getElementById('th-text-1').innerText = data.thText1;
+            document.getElementById('th-title-2').innerText = data.thTitle2;
+            document.getElementById('th-text-2').innerText = data.thText2;
+            
+            document.getElementById('title-lab').innerText = data.titleLab;
+            document.getElementById('desc-lab').innerText = data.descLab;
+            document.getElementById('label-f1').innerText = data.labelF1;
+            document.getElementById('label-f2').innerText = data.labelF2;
+            
+            document.getElementById('title-examples').innerText = data.titleExamples;
+            document.getElementById('ex-meta-1').innerText = data.exMeta1;
+            document.getElementById('ex-title-1').innerText = data.exTitle1;
+            document.getElementById('ex-desc-1').innerText = data.exDesc1;
+            document.getElementById('ex-sol-1').innerHTML = data.exSol1;
+            
+            document.getElementById('ex-meta-2').innerText = data.exMeta2;
+            document.getElementById('ex-title-2').innerText = data.exTitle2;
+            document.getElementById('ex-desc-2').innerText = data.exDesc2;
+            document.getElementById('ex-sol-2').innerHTML = data.exSol2;
+            
+            document.getElementById('trap-title').innerText = data.trapTitle;
+            document.getElementById('trap-text').innerHTML = data.trapText;
+            document.getElementById('sum-title').innerText = data.sumTitle;
+            document.getElementById('sum-list').innerHTML = data.sumList;
+            
+            document.getElementById('title-trainer').innerText = data.titleTrainer;
+            document.getElementById('desc-trainer').innerHTML = data.descTrainer;
+            document.getElementById('print-btn-text').innerText = data.printBtnText;
+            document.getElementById('footer-text').innerText = data.footerText;
+            
+            // Синхронное обновление зависимых модулей
+            renderLabVisuals();
+            buildTrainer();
+        }
+
+        // ДИНАМИЧЕСКИЙ SVG РЕНДЕРИНГ СЕКТОРОВ
+        function renderLabVisuals() {
+            const v1 = parseInt(document.getElementById('slider-1').value);
+            const v2 = parseInt(document.getElementById('slider-2').value);
+            
+            document.getElementById('val-f1').innerText = `${v1}/8`;
+            document.getElementById('val-f2').innerText = `${v2}/8`;
+            
+            const totalSectors = v1 + v2;
+            document.getElementById('lab-math-output').innerText = `${v1}/8 + ${v2}/8 = ${totalSectors}/8`;
+            
+            const group = document.getElementById('svg-sectors-group');
+            group.innerHTML = ''; // Сброс старых рендеров
+            
+            const radius = 90;
+            const cx = 100;
+            const cy = 100;
+            
+            for (let i = 0; i < 8; i++) {
+                // Вычисление углов секторов (круговые 360 градусов разделены на 8 частей = по 45 градусов каждая)
+                const startAngle = i * 45;
+                const endAngle = (i + 1) * 45;
+                
+                let sectorColor = '#e2e8f0'; // Цвет пустого фона
+                if (i < v1) {
+                    sectorColor = '#0ea5e9'; // Синий акцент для первой дроби
+                } else if (i < totalSectors && i < 8) {
+                    sectorColor = '#22c55e'; // Зеленый успех для второй дроби
+                } else if (i < totalSectors && i >= 8) {
+                    // Ограничитель физического переполнения одного круга
+                }
+                
+                const pathDescriptor = getSvgArcPath(cx, cy, radius, startAngle, endAngle);
+                const pathElement = document.createElementNS("http://www.w3.org/2000/svg", "path");
+                pathElement.setAttribute("d", pathDescriptor);
+                pathElement.setAttribute("fill", sectorColor);
+                pathElement.setAttribute("stroke", "#ffffff");
+                pathElement.setAttribute("stroke-width", "2");
+                
+                group.appendChild(pathElement);
+            }
+        }
+
+        // Математический расчет тригонометрических координат для SVG путей
+        function getSvgArcPath(x, y, radius, startAngle, endAngle) {
+            const dtRad = Math.PI / 180;
+            const startX = x + radius * Math.cos(startAngle * dtRad);
+            const startY = y + radius * Math.sin(startAngle * dtRad);
+            const endX = x + radius * Math.cos(endAngle * dtRad);
+            const endY = y + radius * Math.sin(endAngle * dtRad);
+            
+            return `M ${x} ${y} L ${startX} ${startY} A ${radius} ${radius} 0 0 1 ${endX} ${endY} Z`;
+        }
+
+        // ДИНАМИЧЕСКАЯ ГЕНЕРАЦИЯ И СИСТЕМА ПРОВЕРКИ ТРЕНАЖЕРА
+        function buildTrainer() {
+            const anchor = document.getElementById('quiz-anchor');
+            anchor.innerHTML = '';
+            const currentData = dictionary[activeLanguage];
+            
+            currentData.tasks.forEach((task, index) => {
+                const card = document.createElement('div');
+                card.className = 'quiz-card';
+                card.id = `quiz-node-${index}`;
+                
+                card.innerHTML = `
+                    <div class="quiz-card__header">
+                        <span class="quiz-card__badge">${currentData.taskBadge} №${index + 1}</span>
+                    </div>
+                    <div class="quiz-card__question">${task.q}</div>
+                    <div class="quiz-card__action">
+                        <input type="text" class="quiz-card__input" id="answer-field-${index}" placeholder="Например: 5/7">
+                        <button class="quiz-card__btn" onclick="verifyUserAnswer(${index})">${currentData.checkBtn}</button>
+                    </div>
+                    <div class="quiz-card__feedback" id="quiz-msg-${index}"></div>
+                `;
+                anchor.appendChild(card);
+            });
+        }
+
+        function verifyUserAnswer(idx) {
+            const currentData = dictionary[activeLanguage];
+            const rawInput = document.getElementById(`answer-field-${idx}`).value;
+            
+            // Фильтрация строки: удаление лишних пробелов по краям, приведение к единому регистру
+            const processedAnswer = rawInput.trim().replace(/\s+/g, ' ');
+            const systemCorrectAnswer = currentData.tasks[idx].a;
+            
+            const msgNode = document.getElementById(`quiz-msg-${idx}`);
+            
+            if (processedAnswer === systemCorrectAnswer) {
+                msgNode.innerText = currentData.correctMsg;
+                msgNode.className = "quiz-card__feedback quiz-card__feedback--success";
+            } else {
+                msgNode.innerText = currentData.wrongMsg;
+                msgNode.className = "quiz-card__feedback quiz-card__feedback--error";
+            }
+        }
+
+        // Автоматический пуск структуры при первичной загрузке страницы
+        window.addEventListener('DOMContentLoaded', () => {
+            setLanguage('ru');
+        });
+    </script>
+</body>
+</html>
